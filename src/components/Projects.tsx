@@ -9,12 +9,15 @@ interface Project {
   role: string;
   duration: string;
   desc: string;
+  cardDesc?: string;
   tech: string[];
   github: string;
   demo: string;
   features: string[];
   lessons: string;
   gradient: string;
+  image?: string;
+  featured?: boolean;
 }
 
 export function Projects() {
@@ -22,13 +25,42 @@ export function Projects() {
 
   const projects: Project[] = [
     {
+      title: 'InsightForge AI',
+      subtitle: 'Multi-Agent AI Business Intelligence Platform',
+      role: 'AI & Full-Stack Developer',
+      duration: 'Jan 2026 - Present',
+      desc: 'An enterprise-grade, multi-agent Business Intelligence platform that enables users to upload sales datasets and ask business questions in natural language. Built with LangGraph, FastAPI, PostgreSQL, React, and Docker, the platform coordinates specialized AI agents for SQL analysis, statistical analytics, trend detection, anomaly detection, insight synthesis, and automated executive reporting.',
+      cardDesc: 'Multi-agent AI-powered Business Intelligence platform for automated data analysis, insights, anomaly detection, and executive reporting.',
+      tech: ['Python', 'FastAPI', 'LangGraph', 'PostgreSQL', 'React', 'Tailwind CSS', 'Pandas', 'Docker'],
+      github: 'https://github.com/9abhinav/Multi-Agent-AI-Business-Intelligence-Platform',
+      demo: 'https://insightforgeai.netlify.app/',
+      image: '/insightforge-preview.png',
+      featured: true,
+      features: [
+        'Multi-agent AI orchestration using LangGraph',
+        'Natural-language business data analysis',
+        'CSV data ingestion and PostgreSQL integration',
+        'Safe Text-to-SQL query generation and validation',
+        'Statistical analytics using Pandas',
+        'Trend and KPI analysis',
+        'Z-score and IQR-based anomaly detection',
+        'Automated executive report generation',
+        'Interactive charts and analytics dashboard',
+        'Real-time multi-agent execution trace',
+        'JWT authentication',
+        'Dockerized deployment'
+      ],
+      lessons: 'Architected an autonomous multi-agent state graph using LangGraph, establishing safe Text-to-SQL query generation with execution guardrails, multi-stage statistical anomaly detection, and real-time execution tracing.',
+      gradient: 'from-violet-600 via-indigo-600 to-cyan-500'
+    },
+    {
       title: 'ChefMinds',
       subtitle: 'Smart Recipe Recommendation Platform',
       role: 'Frontend Developer, UI/UX Designer',
       duration: 'Sep 2024 - Jan 2025',
       desc: 'A web application that delivers personalized recipe suggestions, nutritional information, and interactive chatbot guidance using NLP text processing.',
       tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Python (NLP)', 'Chatbot API'],
-      github: 'https://github.com',
+      github: 'https://github.com/9abhinav/ChefMind.git',
       demo: 'https://demo.com',
       features: [
         'Built dynamic recipe cards and customized filtering based on ingredients, dietary limits, and prep time.',
@@ -46,7 +78,7 @@ export function Projects() {
       duration: 'July 2025 - Sep 2025',
       desc: 'A secure backend checkout engine and responsive frontend portal integrating the Stripe SDK, implementing JWT token authentication and role-based client controls.',
       tech: ['React.js', 'Spring Boot', 'Stripe API', 'MySQL', 'JWT', 'RESTful APIs', 'Hibernate'],
-      github: 'https://github.com',
+      github: 'https://github.com/9abhinav/Stripe_Payment_Integration.git',
       demo: 'https://demo.com',
       features: [
         'Implemented Stripe Webhooks to safely process real-time transaction events and update transactional records in MySQL.',
@@ -64,7 +96,7 @@ export function Projects() {
       duration: 'Jun 2024 - Aug 2024',
       desc: 'An NLP machine learning model configured to parse customer feedback datasets, classifying sentiments into positive, negative, and neutral categories.',
       tech: ['Python', 'NLP', 'Scikit-learn', 'NLTK', 'Machine Learning', 'Pandas'],
-      github: 'https://github.com',
+      github: 'https://github.com/9abhinav/Sentiment_Analyzer.git',
       demo: 'https://demo.com',
       features: [
         'Preprocessed large customer datasets using tokenization, stop-word filtering, and word lemmatization via NLTK.',
@@ -93,7 +125,7 @@ export function Projects() {
         </div>
 
         {/* Project Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
           {projects.map((project, idx) => (
             <motion.div
               key={idx}
@@ -101,12 +133,30 @@ export function Projects() {
               className="rounded-2xl glass-card text-left overflow-hidden flex flex-col justify-between group h-full shadow-lg border border-slate-200 dark:border-slate-800"
             >
               <div>
-                {/* Banner Gradient */}
-                <div className={`h-40 w-full bg-gradient-to-tr ${project.gradient} relative flex items-center justify-center p-6 text-white`}>
-                  <div className="absolute inset-0 bg-slate-950/20" />
-                  <div className="relative text-center">
-                    <h4 className="text-2xl font-bold tracking-tight">{project.title}</h4>
-                    <p className="text-xs text-white/80 font-mono mt-1">{project.subtitle}</p>
+                {/* Banner Gradient or Image */}
+                <div className={`h-44 w-full ${project.image ? 'bg-slate-900' : `bg-gradient-to-tr ${project.gradient}`} relative flex items-center justify-center p-6 text-white overflow-hidden group/img`}>
+                  {project.image ? (
+                    <>
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="absolute inset-0 w-full h-full object-cover object-top opacity-70 group-hover/img:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
+                    </>
+                  ) : (
+                    <div className="absolute inset-0 bg-slate-950/20" />
+                  )}
+
+                  {project.featured && (
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-violet-600/90 text-white backdrop-blur-md border border-violet-400/30 z-10 shadow-sm">
+                      ★ Featured
+                    </span>
+                  )}
+
+                  <div className="relative z-10 text-center mt-auto pb-1">
+                    <h4 className="text-2xl font-bold tracking-tight text-white drop-shadow-md">{project.title}</h4>
+                    <p className="text-xs text-slate-200 font-mono mt-1 drop-shadow">{project.subtitle}</p>
                   </div>
                 </div>
 
@@ -116,12 +166,12 @@ export function Projects() {
                     {project.role}
                   </span>
                   <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
-                    {project.desc}
+                    {project.cardDesc || project.desc}
                   </p>
 
                   {/* Tech Badges */}
                   <div className="flex flex-wrap gap-1.5 pt-2">
-                    {project.tech.slice(0, 3).map((t, tIdx) => (
+                    {project.tech.slice(0, 4).map((t, tIdx) => (
                       <span
                         key={tIdx}
                         className="px-2 py-0.5 rounded text-xs font-mono bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300"
@@ -129,9 +179,9 @@ export function Projects() {
                         {t}
                       </span>
                     ))}
-                    {project.tech.length > 3 && (
+                    {project.tech.length > 4 && (
                       <span className="px-2 py-0.5 rounded text-xs font-mono bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
-                        +{project.tech.length - 3} more
+                        +{project.tech.length - 4} more
                       </span>
                     )}
                   </div>
@@ -139,33 +189,35 @@ export function Projects() {
               </div>
 
               {/* Action Buttons */}
-              <div className="p-6 pt-0 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3 mt-4">
+              <div className="p-6 pt-0 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 mt-4">
                 <button
                   onClick={() => setActiveProject(project)}
-                  className="inline-flex items-center space-x-1 text-sm font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-700 transition-colors cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-700 transition-colors cursor-pointer"
                 >
                   <FiEye className="w-4 h-4" />
-                  <span>View Details</span>
+                  <span>Details</span>
                 </button>
 
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-1.5">
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 glass border border-slate-200 dark:border-slate-800 cursor-pointer"
-                    title="Source Code"
+                    className="inline-flex items-center space-x-1 px-2 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 glass border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer"
+                    title="GitHub Repository"
                   >
-                    <FaGithub className="w-4 h-4" />
+                    <FaGithub className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
                   </a>
                   <a
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 glass border border-slate-200 dark:border-slate-800 cursor-pointer"
+                    className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-white bg-violet-600 hover:bg-violet-700 transition-colors cursor-pointer"
                     title="Live Demo"
                   >
-                    <FaExternalLinkAlt className="w-3.5 h-3.5" />
+                    <FaExternalLinkAlt className="w-3 h-3" />
+                    <span>Live Demo</span>
                   </a>
                 </div>
               </div>
@@ -198,18 +250,29 @@ export function Projects() {
                 {/* Close Button */}
                 <button
                   onClick={() => setActiveProject(null)}
-                  className="absolute top-4 right-4 z-20 p-2 rounded-xl bg-slate-950/20 text-white hover:bg-slate-950/40 transition-colors cursor-pointer"
+                  className="absolute top-4 right-4 z-20 p-2 rounded-xl bg-slate-950/40 text-white hover:bg-slate-950/60 transition-colors cursor-pointer"
                   aria-label="Close modal"
                 >
                   <FiX className="w-5 h-5" />
                 </button>
 
                 {/* Modal Header */}
-                <div className={`h-48 w-full bg-gradient-to-tr ${activeProject.gradient} relative flex items-center justify-center p-8 text-white`}>
-                  <div className="absolute inset-0 bg-slate-950/25" />
-                  <div className="relative text-center">
-                    <h3 className="text-3xl font-extrabold tracking-tight">{activeProject.title}</h3>
-                    <p className="text-sm text-white/90 font-mono mt-1">{activeProject.subtitle}</p>
+                <div className={`h-52 w-full ${activeProject.image ? 'bg-slate-950' : `bg-gradient-to-tr ${activeProject.gradient}`} relative flex items-center justify-center p-8 text-white overflow-hidden`}>
+                  {activeProject.image ? (
+                    <>
+                      <img
+                        src={activeProject.image}
+                        alt={activeProject.title}
+                        className="absolute inset-0 w-full h-full object-cover object-top opacity-60"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
+                    </>
+                  ) : (
+                    <div className="absolute inset-0 bg-slate-950/25" />
+                  )}
+                  <div className="relative z-10 text-center mt-auto">
+                    <h3 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-md">{activeProject.title}</h3>
+                    <p className="text-sm text-slate-200 font-mono mt-1 drop-shadow">{activeProject.subtitle}</p>
                   </div>
                 </div>
 
@@ -237,7 +300,7 @@ export function Projects() {
 
                   {/* Key Features */}
                   <div className="space-y-2 text-left">
-                    <h4 className="text-sm font-semibold uppercase tracking-wider text-violet-500">Key Deliverables</h4>
+                    <h4 className="text-sm font-semibold uppercase tracking-wider text-violet-500">Key Features & Architecture</h4>
                     <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">
                       {activeProject.features.map((feature, fIdx) => (
                         <li key={fIdx} className="leading-relaxed pl-1 marker:text-violet-500">
