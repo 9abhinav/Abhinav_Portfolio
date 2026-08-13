@@ -5,7 +5,7 @@ export function About() {
   const stats = [
     { label: 'CGPA', value: '9.01 / 10', sub: 'K L University', icon: FiBookOpen, color: 'text-violet-500 bg-violet-500/10' },
     { label: 'Certifications', value: '5+', sub: 'AWS, Salesforce, MongoDB', icon: FiAward, color: 'text-cyan-500 bg-cyan-500/10' },
-    { label: 'Projects Built', value: '3+ Major', sub: 'React, Spring Boot, ML', icon: FiGrid, color: 'text-fuchsia-500 bg-fuchsia-500/10' },
+    { label: 'Projects Built', value: '5+ Major', sub: 'React, FastAPI, Spring Boot, ML', icon: FiGrid, color: 'text-fuchsia-500 bg-fuchsia-500/10' },
     { label: 'LeetCode Problems', value: '300+', sub: 'Data Structures & Algos', icon: FiCode, color: 'text-emerald-500 bg-emerald-500/10' }
   ];
 

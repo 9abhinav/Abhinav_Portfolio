@@ -54,6 +54,28 @@ export function Projects() {
       gradient: 'from-violet-600 via-indigo-600 to-cyan-500'
     },
     {
+      title: 'CampusAssist AI',
+      subtitle: 'AI-Powered Campus Assistance Platform',
+      role: 'AI / FULL-STACK DEVELOPER',
+      duration: '2025 - Present',
+      desc: 'An AI-powered campus assistance platform that provides students with intelligent, context-aware support for university information, academic resources, campus services, and common student queries.',
+      cardDesc: 'An AI-powered campus assistance platform that provides students with intelligent, context-aware support for university information, academic resources, campus services, and common student queries.',
+      tech: ['React.js', 'Python', 'FastAPI', 'AI/ML', 'PostgreSQL', 'Docker'],
+      github: 'https://github.com/9abhinav/CampusAssist-AI.git',
+      demo: 'https://campusassist-ai.netlify.app/',
+      featured: true,
+      features: [
+        'Intelligent natural language interface for campus queries and academic guidance',
+        'FastAPI & Python powered conversational engine with contextual retrieval',
+        'Responsive React.js web interface with dynamic search and chat support',
+        'PostgreSQL integration for structured knowledge base and query tracking',
+        'Docker containerization for seamless microservice orchestration',
+        'High-efficiency RESTful API endpoints for real-time response generation'
+      ],
+      lessons: 'Engineered an end-to-end AI campus assistance system combining FastAPI microservices with React.js, optimizing contextual query resolution and containerizing services with Docker.',
+      gradient: 'from-blue-600 via-indigo-600 to-violet-600'
+    },
+    {
       title: 'ChefMinds',
       subtitle: 'Smart Recipe Recommendation Platform',
       role: 'Frontend Developer, UI/UX Designer',
@@ -125,7 +147,7 @@ export function Projects() {
         </div>
 
         {/* Project Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {projects.map((project, idx) => (
             <motion.div
               key={idx}
