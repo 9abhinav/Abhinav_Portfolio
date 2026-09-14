@@ -167,7 +167,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Portrait Placeholder Container */}
+          {/* Profile Photo */}
           <div className="lg:col-span-5 flex justify-center items-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
@@ -175,23 +175,29 @@ export function Hero() {
               transition={{ duration: 0.8, ease: 'easeOut' }}
               className="relative w-64 h-64 sm:w-80 sm:h-80"
             >
-              {/* Outer Decorative Glow Ring */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-500 opacity-20 blur-xl animate-float" />
+              {/* Animated Glow Ring */}
+              <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-500 opacity-30 blur-2xl animate-float" />
               
-              {/* Inner Decorative Container */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-violet-500/10 via-slate-800/10 to-cyan-500/10 border border-slate-200 dark:border-slate-800 backdrop-blur-md overflow-hidden flex flex-col justify-center items-center p-8 glow-primary shadow-2xl">
-                
-                {/* Modern Avatar Layout */}
-                <div className="relative w-28 h-28 rounded-full bg-gradient-to-tr from-violet-600 to-cyan-500 flex items-center justify-center text-white text-3xl font-extrabold shadow-inner mb-4">
-                  AD
-                  <div className="absolute inset-0 rounded-full border-2 border-white/20 scale-105" />
-                  <div className="absolute -inset-1.5 rounded-full border border-violet-500/30 scale-110 animate-pulse" />
+              {/* Gradient Border Frame */}
+              <div className="absolute -inset-[3px] rounded-3xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-500 opacity-70" />
+
+              {/* Photo Card */}
+              <div className="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl glow-primary">
+                <img
+                  src="/profile.jpg"
+                  alt="Abhinav Dewangan"
+                  className="w-full h-full object-cover object-top"
+                />
+                {/* Subtle bottom overlay for name tag */}
+                <div className="absolute bottom-0 left-0 right-0 px-4 py-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent backdrop-blur-[2px]">
+                  <p className="text-white font-bold text-sm leading-tight">Abhinav Dewangan</p>
+                  <p className="text-violet-300 text-xs font-mono mt-0.5">{"</ CSE Undergraduate />"}</p>
                 </div>
-                
-                <span className="text-lg font-bold text-slate-800 dark:text-slate-200">Abhinav Dewangan</span>
-                <span className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1">{"< CSE Undergraduate />"}</span>
-                <span className="text-xs text-slate-400 dark:text-slate-500 mt-2 text-center max-w-[200px]">Vijayawada, Andhra Pradesh, India</span>
               </div>
+
+              {/* Decorative corner dots */}
+              <div className="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-violet-500 opacity-80 animate-pulse" />
+              <div className="absolute -bottom-2 -left-2 w-3 h-3 rounded-full bg-cyan-500 opacity-80 animate-pulse" style={{ animationDelay: '1s' }} />
             </motion.div>
           </div>
 
